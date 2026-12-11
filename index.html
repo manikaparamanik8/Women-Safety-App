@@ -18,7 +18,7 @@
     <!-- LOGIN PAGE -->
     <div class="page active" id="loginPage">
       <h1 class="title">Women Safety Application</h1>
-      <input type="text" id="username" placeholder="Enter Name">
+      <input type="email" id="username" placeholder="Enter Email">
       <input type="password" id="password" placeholder="Enter Password">
       <button id="loginBtn">Login</button>
     </div>
@@ -50,28 +50,90 @@
     </div>
 
     <!-- SUBPAGES -->
+    
     <div class="subPage" id="safeZonesPage">
-      <h2>🏘️ Safe Zones</h2>
-      <p>Nearby police stations, hospitals, and women's help centers are marked safe.</p>
-      <button class="backDashboard">⬅ Back</button>
+     <h2>🏘️ Nearby Safe Places</h2>
+     <p id="safeZoneStatus">
+      Allow location access to find nearby places.
+     </p>
+    <div id="safeZoneResults"></div>
+     <button class="backDashboard">⬅ Back</button>
     </div>
+
 
     <div class="subPage" id="safeTipsPage">
-      <h2>💡 Safety Tips</h2>
-      <p>Always share your location and stay alert. Avoid dark or isolated areas.</p>
-      <button class="backDashboard">⬅ Back</button>
+      <h2>💡 Women's Safety Tips</h2>
+    <div class="safety-tip">
+      <h3>1. Share Your Location</h3>
+      <p>Share your live location with a trusted person when travelling.</p>
     </div>
 
-    <div class="subPage" id="sendMessagePage">
-      <h2>💬 Message Sent</h2>
-      <p>Your emergency message has been sent successfully.</p>
-      <button class="backDashboard">⬅ Back</button>
+    <div class="safety-tip">
+      <h3>2. Save Emergency Numbers</h3>
+      <p>Keep important emergency and Women Police Station numbers saved.</p>
     </div>
+
+    <div class="safety-tip">
+      <h3>3. Stay Aware</h3>
+      <p>Stay alert to your surroundings, especially when travelling alone.</p>
+    </div>
+
+    <div class="safety-tip">
+      <h3>4. Choose Safe Routes</h3>
+      <p>Prefer familiar, well-lit and populated routes whenever possible.</p>
+    </div>
+
+    <div class="safety-tip">
+      <h3>5. Contact Trusted People</h3>
+      <p>Inform a trusted family member or friend about your travel plans.</p>
+    </div>
+
+   <div class="safety-tip">
+      <h3>6. Emergency Help</h3>
+      <p>In an emergency in India, call 112 for immediate assistance.</p>
+      <a href="tel:112">📞 Call 112</a>
+    </div>
+     <button class="backDashboard">⬅ Back</button>
+   </div>
+
+
+    
+   <div class="subPage" id="sendMessagePage">
+     <h2>💬 Send Emergency SMS</h2>
+     <p>Select Emergency Contact</p>
+     <select id="smsContact">
+      <option value="">Select Contact</option>
+     </select>
+     <p>Or Enter Mobile Number</p>
+    <input
+     type="tel"
+     id="smsNumber"
+     placeholder="Enter Mobile Number"
+    >
+    <textarea
+    id="smsMessage"
+    rows="5"
+    placeholder="Enter Emergency Message"
+    >I need help. Please contact me immediately.</textarea>
+
+    <button id="sendSmsNow">📩 Send SMS</button>
+
+    <button class="backDashboard">⬅ Back</button>
+   </div>
+
 
     <div class="subPage" id="callPolicePage">
-      <h2>🚓 Calling Police...</h2>
-      <p>Police have been notified with your live location.</p>
-      <button class="backDashboard">⬅ Back</button>
+      <h2>🚓 Women Police Station Directory</h2>
+      <input 
+      type="text"
+      id="policeSearch"
+      placeholder="Search District or Police Station"
+      >
+    <div id="policeList"></div>
+     <h3>Emergency Helpline</h3>
+     <p>Emergency Number: 112</p>
+     <a href="tel:112">📞 Call Emergency Helpline</a>
+     <button class="backDashboard">⬅ Back</button>
     </div>
 
     <div class="subPage" id="shareLocationPage">
@@ -79,8 +141,6 @@
       <p>Your location has been shared via Google Maps.</p>
       <button class="backDashboard">⬅ Back</button>
     </div>
-
-  
 
   <!-- LOGOUT PAGE  -->
   <div class="page" id="logoutPage">
@@ -91,5 +151,41 @@
   </div>
   </div> <!-- 🔹 container ends here -->
   <script src="script.js"></script>
+  <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyABCmyVl7ankU6expPTLl4rd78TirtEAqA",
+    authDomain: "women-safety-app-ae65f.firebaseapp.com",
+    projectId: "women-safety-app-ae65f",
+    storageBucket: "women-safety-app-ae65f.firebasestorage.app",
+    messagingSenderId: "857640026774",
+    appId: "1:857640026774:web:57010a1ad08dff1fde38b7"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db =  getFirestore(app);
+  window.firebaseAuth = {
+    auth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile,
+    signOut
+};
+window.firebaseDB = {
+    db,
+    collection,
+    addDoc,
+    getDocs
+};
+</script>
 </body>
 </html>
